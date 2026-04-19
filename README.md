@@ -1,0 +1,2 @@
+# ai-asalasal
+AI PALSU
