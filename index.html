@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Offline</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { background: #0f172a; color: white; font-family: Arial; text-align: center; }
+    #chat { max-width: 400px; margin: auto; text-align: left; }
+    .msg { margin: 10px; padding: 10px; border-radius: 10px; }
+    .user { background: #1e293b; }
+    .ai { background: #334155; }
+    input { width: 70%; padding: 10px; }
+    button { padding: 10px; }
+  </style>
+</head>
+<body>
+
+<h2>AI Kontol Sederhana</h2>
+
+<div id="chat"></div>
+
+<input id="input" placeholder="Tulis sesuatu..." />
+<button onclick="kirim()">Kirim</button>
+
+<script>
+function responAI(input) {
+  input = input.toLowerCase();
+
+  if (input.includes("halo")) return "Halo juga mek! 😊";
+  if (input.includes("nama Lu")) return "Gw AI sederhana buatan Lu 😎";
+  if (input.includes("apa kabar")) return "Gw baik! Lu gimana?";
+  if (input.includes("terima kasih")) return "Sama-sama!";
+  if (input.includes("bye")) return "Sampai jumpa!";
+
+  // Random jawab biar terasa AI
+  let random = [
+    "Menarik juga 🤔",
+    "Coba jelasin lebih detail",
+    "Gw masih belajar nih 😅",
+    "Bisa jadi begitu...",
+    "Hmm Gw belum yakin"
+  ];
+
+  return random[Math.floor(Math.random() * random.length)];
+}
+
+function kirim() {
+  let input = document.getElementById("input").value;
+  let chat = document.getElementById("chat");
+
+  if (!input) return;
+
+  chat.innerHTML += `<div class='msg user'>Lu: ${input}</div>`;
+
+  let balasan = responAI(input);
+
+  setTimeout(() => {
+    chat.innerHTML += `<div class='msg ai'>AI: ${balasan}</div>`;
+  }, 500);
+
+  document.getElementById("input").value = "";
+}
+</script>
+
+</body>
+</html>
